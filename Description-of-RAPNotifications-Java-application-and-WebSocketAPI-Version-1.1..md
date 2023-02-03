@@ -1,26 +1,39 @@
-Description of RAPNotifications Java application and WebSocketAPI Version 1.1.
 The RAPNotifications java project consists of the following java files:
+
 •	WebSocketApi.java
+
 •	TestWebSocketClient.java
+
 •	WebSocketObservation.java
+
 •	Uom.java
+
 •	SecResponse.java
+
 •	Payload.java
+
 •	ObsValue.java
+
 •	ObsProperty.java
+
 •	Location.java
+
 •	KeepAliveThread.java
 
 TestWebSocketClients.java is a java client application testing the WebSocketApi API (WebSocketApi.java) and implements the following tasks:
-•	Establishes a web socket connection to the remote Resource Access Proxy (RAP) microservice of a platform having platform name = platformID. The platform actually is a L2 Cloud with a specific interworking interface having value interWorkingInterface.
-•	After a successfully establishment of a web socket connection, the application sends a SUBSCRIPTION COMMAND to RAP and waits to receive notifications of an already registered resource having an internal id = internalID.
+
+•	Establishes a web socket connection to the remote Resource Access Proxy (RAP) microservice of a platform having platform name = **platformID**. The platform actually is a L2 Cloud with a specific interworking interface having value interWorkingInterface.
+
+•	After a successfully establishment of a web socket connection, the application sends a SUBSCRIPTION COMMAND to RAP and waits to receive notifications of an already registered resource having an internal id = **internalID**.
+
 •	The successfully subscription triggers the Resource Access Proxy microservice of L2 Cloud Platform and finally starts sending periodically notifications to this application.
 
 •	The Java client application receives periodically notifications of resource’s observation. Parses the notifications with the help of WebSocketObservation.java,Uom.java, Payload.java
 SecResponse.java, ObsValue.java, ObsProperty.java and   Location.java files.
 
-Important note: Before parsing the notification message, the application must call the
-   WebScocketApi.checkIfIsObservationMessage();
+**Important note**: Before parsing the notification message, the application must call the
+
+   **WebScocketApi.checkIfIsObservationMessage();**
 
 If returns false then there is no need to parse the received notification message
 
@@ -30,24 +43,25 @@ If returns false then there is no need to parse the received notification messag
 
 •	After a specified duration the application sends an UNSUBSCRIBE COMMAND to RAP and closes the web socket session.
 
-
 The user of this testing application should use the correct values for the following java variables:
-1)	interWorkingInterface, is the domain name of the remote L2 Cloud platform where the resources for notifications belong.
 
-2)	platformID, is the unique name of the L2 Cloud platform with interworking interface = interWorkingInterface where the resources for notifications belong.
+1)	**interWorkingInterface**, is the domain name of the remote L2 Cloud platform where the resources for notifications belong.
 
-3)	InternalID, is the internal id value of the resource subscribed to send notifications.
+2)	**platformID**, is the unique name of the L2 Cloud platform with interworking interface = **interWorkingInterface **where the resources for notifications belong.
 
-4)	Email, password, are the credentials of the user registered in the ASAPA platform.
+3)	**InternalID**, is the internal id value of the resource subscribed to send notifications.
+
+4)	**Email**, **password**, are the credentials of the user registered in the ASAPA platform.
 
 
-Description of methods called in TestWebSocketClient.java
+**_Description of methods called in TestWebSocketClient.java_**
 
 •	WebSocketApi webSocketApi = 
 new WebSocketApi (String platformID,
                                      String interWorkingInterface,
                                      String email,
                                      String password);
+
 The constructor of WebSocketApi must be called to assign the parameters platformID, interWorkingInterface, email and password. In this step the created WebSocketApi object is the Web Socket interface offered by the Resource Access Proxy (RAP) of the L2 Cloud platform identified with the platformID parameter. This constructor is called on receiving the NotifyForData request as shown in the following diagram and must not be called again for the same platformID parameter. The created WebSocketApi object is connected to only one L2 Cloud platform’s RAP identified by platformID parameter. In case a NotifyForData request is received for a different platformID then a new WebSocketApi object must be created.
 
  
