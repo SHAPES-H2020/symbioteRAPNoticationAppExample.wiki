@@ -1,4 +1,4 @@
-The RAPNotifications java project consists of the following java files:
+### The RAPNotifications java project consists of the following java files:
 
 •	WebSocketApi.java
 
@@ -54,7 +54,7 @@ The user of this testing application should use the correct values for the follo
 4)	**Email**, **password**, are the credentials of the user registered in the ASAPA platform.
 
 
-**_Description of methods called in TestWebSocketClient.java_**
+## **_Description of methods called in TestWebSocketClient.java_**
 
 •	**WebSocketApi webSocketApi = **
 **new WebSocketApi (String platformID,**
@@ -126,20 +126,23 @@ If the **checkIfIsObservationMessage()** method returns true then the **String m
 
 •	Location.java
 
-_**Keep alive messages:**_
+## _**Keep alive messages:**_
 
 The user of the application must create a thread to send keep alive messages to RAP. An example is the following code:
 
-          KeepAliveThread keepAliveThread = new KeepAliveThread ();
-             keepAliveThread.start ();
+          **KeepAliveThread keepAliveThread = new KeepAliveThread ();**
+          ** keepAliveThread.start ();**
 
-•	void sendKeepAliveMessage () method must be called periodically (<60 seconds) to send keep alive message to RAP. 
-This method is called inside KeepAliveThread.
+•	**void sendKeepAliveMessage ()** method must be called periodically (<60 seconds) to send keep alive message to RAP. 
+        This method is called inside KeepAliveThread.
 
 When a WebSocketApi object is created, then the following method must be called:
-keepAliveThread.addWebSocketApi(webSocketApi);
-•	boolean  restartSession(WebSocketContainer container, LocalSocketClient localSocketClient);
-This method should be called when the websocket communication with the RAP is interrupted. The restartSession() method establishes again a new web socket link to the RAP and subscribes all the stored resource ids.
+
+**keepAliveThread.addWebSocketApi(webSocketApi);**
+
+•	**boolean  restartSession(WebSocketContainer container, LocalSocketClient localSocketClient);**
+
+This method should be called when the websocket communication with the RAP is interrupted. The **restartSession()** method establishes again a new web socket link to the RAP and subscribes all the stored resource ids.
 
 
 
